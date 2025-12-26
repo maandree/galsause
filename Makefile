@@ -4,38 +4,34 @@ CONFIGFILE = config.mk
 include $(CONFIGFILE)
 
 OBJ =\
-	alsause.o
+	galsause.o
 
 HDR =
 
-all: alsause
+all: galsause
 $(OBJ): $(HDR)
 
 .c.o:
-	$(CC) -c -o $@ $< $(CFLAGS) $(CPPFLAGS)
+	$(CC) -c -o $@ $< $(CFLAGS) $(CPPFLAGS) $(CFLAGS_GTK2) -D'ALSAUSE_PATH="$(ALSAUSE_PATH)"'
 
-alsause: $(OBJ)
-	$(CC) -o $@ $(OBJ) $(LDFLAGS)
+galsause: $(OBJ)
+	$(CC) -o $@ $(OBJ) $(LDFLAGS) $(LDFLAGS_GTK2)
 
-install: alsause
+install: galsause
 	mkdir -p -- "$(DESTDIR)$(PREFIX)/bin"
 	mkdir -p -- "$(DESTDIR)$(MANPREFIX)/man1/"
-	cp -- alsause "$(DESTDIR)$(PREFIX)/bin/"
-	cp -- alsause.1 "$(DESTDIR)$(MANPREFIX)/man1/"
-
-post-install:
-	chown -- '0:0' "$(DESTDIR)$(PREFIX)/bin/alsause"
-	chmod -- 4755 "$(DESTDIR)$(PREFIX)/bin/alsause"
+	cp -- galsause "$(DESTDIR)$(PREFIX)/bin/"
+	cp -- galsause.1 "$(DESTDIR)$(MANPREFIX)/man1/"
 
 uninstall:
-	-rm -f -- "$(DESTDIR)$(PREFIX)/bin/alsause"
-	-rm -f -- "$(DESTDIR)$(MANPREFIX)/man1/alsause.1"
+	-rm -f -- "$(DESTDIR)$(PREFIX)/bin/galsause"
+	-rm -f -- "$(DESTDIR)$(MANPREFIX)/man1/galsause.1"
 
 clean:
 	-rm -f -- *.o *.a *.lo *.su *.so *.so.* *.gch *.gcov *.gcno *.gcda
-	-rm -f -- alsause
+	-rm -f -- galsause
 
 .SUFFIXES:
 .SUFFIXES: .o .c
 
-.PHONY: all install post-install uninstall clean
+.PHONY: all install uninstall clean
