@@ -1,7 +1,7 @@
 NAME
 	galsause - Set default ALSA PCM device
 
-SYNPOSIS
+SYNOPSIS
 	galsause [command [argument] ...]
 
 DESCRIPTION
@@ -9,7 +9,7 @@ DESCRIPTION
 	ALSA PCM device for the user or a program it starts.
 
 	If command is specified, galsause will run that command with the default
-	ALSA PCM device set only for that process and it's child processes.
+	ALSA PCM device set only for that process and its child processes.
 
 OPTIONS
 	The galsause utility conforms to the Base Definitions volume of

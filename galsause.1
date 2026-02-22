@@ -1,7 +1,7 @@
 .TH GALSAUSE 1 GALSAUSE
 .SH NAME
 galsause - Set default ALSA PCM device
-.SH SYNPOSIS
+.SH SYNOPSIS
 .B galsause
 .RI [ command
 .RI [ argument "] ...]"
@@ -14,7 +14,7 @@ ALSA PCM device for the user or a program it starts.
 If
 .I command
 is specified, galsause will run that command with the default
-ALSA PCM device set only for that process and it's child processes.
+ALSA PCM device set only for that process and its child processes.
 .SH OPTIONS
 The
 .B galsause
@@ -38,7 +38,7 @@ None.
 The following environment variable affects the execution of
 .TP
 .I HOME
-Used to override the path to the user's home directroy.
+Used to override the path to the user's home directory.
 .TP
 .I PATH
 Determine the location of the
@@ -46,7 +46,7 @@ Determine the location of the
 as described in the Base Definitions volume of POSIX.1-2017,
 .IR "Chapter 8" ", " "Environment Variables" .
 .PP
-Additionally, environment variables that affect ALSA takes
+Additionally, environment variables that affect ALSA take
 precedence over the default device set by the
 .B galsause
 utility.
@@ -57,7 +57,7 @@ Not used.
 .SH STDERR
 The standard error is only used for diagnostic messages.
 .SH OUTPUT FILES
-If the the default ALSA PCM device is set, the
+If the default ALSA PCM device is set, the
 .B galsause
 utility may create, modify, replace, or unlink the file
 .I .asoundrc
